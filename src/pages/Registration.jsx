@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 const fees = [
   {
     category: "Student / Research Scholar",
-    amount: "₹7,000",
+    amount: "₹5,000",
     icon: "🎓",
     color: "from-blue-500 to-cyan-400",
     bg: "bg-blue-50",
@@ -11,7 +11,7 @@ const fees = [
   },
   {
     category: "Academician",
-    amount: "₹8,000",
+    amount: "₹6,000",
     icon: "👨‍🏫",
     color: "from-violet-500 to-purple-400",
     bg: "bg-violet-50",
@@ -19,7 +19,7 @@ const fees = [
   },
   {
     category: "Industry Person",
-    amount: "₹10,000",
+    amount: "₹7,000",
     icon: "💼",
     color: "from-emerald-500 to-teal-400",
     bg: "bg-emerald-50",
