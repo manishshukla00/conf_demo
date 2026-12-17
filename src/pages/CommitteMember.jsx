@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 
 const committeeData = [
   {
@@ -120,6 +120,14 @@ const tpcMembers = [
   {
     "name": "Alessio Botta",
     "affiliation": "University of Napoli Federico II, Italy"
+  },
+  {
+    "name": "Arti Ranjan",
+    "affiliation": "Niels Brock Copenhagen Business College, Denmark"
+  },
+  {
+    "name": "Dr. Idongesit Williams",
+    "affiliation": "Niels Brock Copenhagen Business College, Denmark"
   },
   {
     "name": "Miguel Camelo",
@@ -724,6 +732,12 @@ const tpcMembers = [
 ];
 
 const CommitteMember = () => {
+  const [query, setQuery] = useState("");
+  const q = query.trim().toLowerCase();
+  const filteredTpc = tpcMembers
+    .map((m, i) => ({ ...m, sno: i + 1 }))
+    .filter((m) => !q || `${m.name} ${m.affiliation}`.toLowerCase().includes(q));
+
   return (
     <section
       id="committee"
@@ -807,6 +821,16 @@ const CommitteMember = () => {
         </div>
       </div>
 
+      <div className="max-w-6xl mx-auto mb-4 flex justify-end">
+        <input
+          type="search"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Search by name or affiliation..."
+          className="w-full sm:w-80 rounded-lg border border-white/20 bg-white/10 px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/50"
+        />
+      </div>
+
       <div className="max-w-6xl mx-auto overflow-x-auto rounded-xl shadow-2xl shadow-indigo-950/50">
         <table className="w-full border-collapse text-left text-sm">
           <thead>
@@ -823,20 +847,27 @@ const CommitteMember = () => {
             </tr>
           </thead>
           <tbody>
-            {tpcMembers.map((m, i) => (
+            {filteredTpc.map((m, i) => (
               <tr
-                key={i}
+                key={m.sno}
                 className={`transition-colors duration-300 hover:bg-white/[0.08] ${
                   i % 2 === 0 ? "bg-white/[0.04]" : "bg-white/[0.08]"
                 }`}
               >
-                <td className="border border-white/15 px-4 py-3 text-slate-400">{i + 1}</td>
+                <td className="border border-white/15 px-4 py-3 text-slate-400">{m.sno}</td>
                 <td className="border border-white/15 px-4 sm:px-6 py-3 font-semibold text-slate-100">
                   {m.name}
                 </td>
                 <td className="border border-white/15 px-4 sm:px-6 py-3 text-slate-300">{m.affiliation}</td>
               </tr>
             ))}
+            {filteredTpc.length === 0 && (
+              <tr>
+                <td colSpan={3} className="border border-white/15 px-4 py-6 text-center text-slate-400">
+                  No member found for "{query}"
+                </td>
+              </tr>
+            )}
           </tbody>
         </table>
       </div>
