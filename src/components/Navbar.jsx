@@ -118,6 +118,26 @@ const Navbar = () => {
   }, [isMenuOpen]);
 
   /* =======================================================
+     CLOSE DROPDOWN ON ANY OUTSIDE CLICK
+     ======================================================= */
+
+  useEffect(() => {
+    if (!openDropdown) return;
+
+    const handleOutside = (e) => {
+      if (!e.target.closest("[data-nav-dropdown]")) {
+        setOpenDropdown(null);
+      }
+    };
+
+    document.addEventListener("pointerdown", handleOutside);
+
+    return () => {
+      document.removeEventListener("pointerdown", handleOutside);
+    };
+  }, [openDropdown]);
+
+  /* =======================================================
      NAVIGATION DATA
      ======================================================= */
 
@@ -130,20 +150,13 @@ const Navbar = () => {
       to: "/about",
       label: "About",
     },
+    {
+      to: "/committee-member",
+      label: "Committee",
+    },
   ];
 
   const dropdowns = [
-    {
-      key: "committee",
-      label: "Committee",
-      links: [
-        {
-          to: "/committee-member",
-          label: "Committee Members",
-        },
-      ],
-    },
-
     {
       key: "callforpapers",
       label: "Call for Papers",
@@ -482,7 +495,7 @@ const Navbar = () => {
                   ================================================= */}
 
               {dropdowns.map(({ key, label, links }) => (
-                <div key={key} className="relative">
+                <div key={key} className="relative" data-nav-dropdown>
                   <button
                     type="button"
                     onClick={() => toggleDesktopDropdown(key)}
