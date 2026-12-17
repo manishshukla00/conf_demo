@@ -19,13 +19,6 @@ const socials = [
   { href: "https://instagram.com", Icon: FaInstagram, label: "Instagram" },
 ];
 
-const lastUpdated = (() => {
-  const d = new Date(document.lastModified);
-  return isNaN(d)
-    ? ""
-    : d.toLocaleDateString("en-GB", { day: "2-digit", month: "long", year: "numeric" });
-})();
-
 const Footer = () => (
   <footer className="w-full bg-gradient-to-br from-blue-900 via-black to-gray-900 text-white">
 
@@ -110,9 +103,8 @@ const Footer = () => (
     </div>
 
     <div className="border-t border-gray-700">
-      <div className="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+      <div className="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 py-5 text-center text-xs text-slate-400">
         <p>&copy; ConCISE-2027 | Developed by United University Prayagraj. All Rights Reserved.</p>
-        {lastUpdated && <p>Last updated: {lastUpdated}</p>}
       </div>
     </div>
   </footer>
