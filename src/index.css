@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap');
 
 @tailwind base;
@@ -100,4 +101,23 @@
 
 a, button, input, textarea, select {
   @apply transition-all duration-300;
+}
+
+/* =========================================================
+   PROFESSIONAL ACADEMIC TYPOGRAPHY (site-wide)
+   Body: Source Sans 3 | Headings: Source Serif 4
+   ========================================================= */
+html body,
+html body :where(*:not(code, pre, kbd)) {
+  font-family: 'Source Sans 3', 'Segoe UI', Arial, sans-serif !important;
+}
+
+html body h1,
+html body h2,
+html body h3,
+html body h1 *,
+html body h2 *,
+html body h3 * {
+  font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif !important;
+  letter-spacing: -0.01em;
 }
