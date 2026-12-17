@@ -141,10 +141,6 @@ const Navbar = () => {
           to: "/committee-member",
           label: "Committee Members",
         },
-        {
-          to: "/technicalprogramcommitte",
-          label: "Technical Program Committee",
-        },
       ],
     },
 
