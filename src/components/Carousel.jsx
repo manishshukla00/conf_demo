@@ -290,7 +290,7 @@ const Carousel = () => {
                 drop-shadow-lg
               "
             >
-              📅 07-08 May 2027
+              07-08 May 2027
             </p>
 
             {/* ORGANIZED BY */}
