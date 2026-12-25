@@ -468,7 +468,7 @@ const Navbar = () => {
                 src="/images/springer_logo.png"
                 alt="Springer"
                 loading="eager"
-                className="block lg:hidden xl:block ml-2.5 sm:ml-4 h-5 sm:h-7 xl:h-8 w-auto object-contain"
+                className="block ml-2.5 sm:ml-4 lg:ml-3 xl:ml-4 h-5 sm:h-7 lg:h-6 xl:h-8 w-auto object-contain"
               />
             </div>
 
@@ -541,7 +541,7 @@ const Navbar = () => {
 
                       h-10
 
-                      px-3
+                      px-2
                       xl:px-3.5
 
                       rounded-lg
@@ -686,7 +686,7 @@ const Navbar = () => {
 
                     h-10
 
-                    px-3
+                    px-2
                     xl:px-3.5
 
                     rounded-lg
