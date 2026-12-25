@@ -100,6 +100,113 @@ const committeeData = [
   }
 ];
 
+const advisoryMembers = [
+  {
+    "name": "Prof. Sankar K. Pal",
+    "affiliation": "Indian Statistical Institute, Kolkata, India"
+  },
+  {
+    "name": "Prof. Nikhil Ranjan Pal",
+    "affiliation": "Indian Statistical Institute, Kolkata, India"
+  },
+  {
+    "name": "Prof. Ujjwal Maulik",
+    "affiliation": "Jadavpur University, India"
+  },
+  {
+    "name": "Prof. Anupam Basu",
+    "affiliation": "Indian Institute of Technology Kharagpur, India"
+  },
+  {
+    "name": "Prof. Amit Konar",
+    "affiliation": "Jadavpur University, India"
+  },
+  {
+    "name": "Prof. Bidyut Baran Chaudhuri",
+    "affiliation": "Indian Statistical Institute, Kolkata, India"
+  },
+  {
+    "name": "Prof. Sushmita Mitra",
+    "affiliation": "Indian Statistical Institute, Kolkata, India"
+  },
+  {
+    "name": "Prof. Bijaya Ketan Panigrahi",
+    "affiliation": "Indian Institute of Technology Delhi, India"
+  },
+  {
+    "name": "Prof. Ponnuthurai Nagaratnam",
+    "affiliation": "Nanyang Technological University, Singapore"
+  },
+  {
+    "name": "Prof. Elizabeth C. Behrman",
+    "affiliation": "Wichita State University, USA"
+  },
+  {
+    "name": "Prof. Rajkumar Buyya",
+    "affiliation": "The University of Melbourne, Australia"
+  },
+  {
+    "name": "Prof. Saman K. Halgamuge",
+    "affiliation": "The University of Melbourne, Australia"
+  },
+  {
+    "name": "Prof. Aboul Ella Hassanien",
+    "affiliation": "Cairo University, Egypt"
+  },
+  {
+    "name": "Prof. Mario Koeppen",
+    "affiliation": "Kyushu Institute of Technology, Japan"
+  },
+  {
+    "name": "Prof. Rudolf Kruse",
+    "affiliation": "Otto-von-Guericke University Magdeburg, Germany"
+  },
+  {
+    "name": "Prof. Janusz Kacpryzk",
+    "affiliation": "Polish Academy of Sciences, Poland"
+  },
+  {
+    "name": "Prof. Bhabani P. Sinha",
+    "affiliation": "Indian Statistical Institute, Kolkata, India"
+  },
+  {
+    "name": "Prof. Malay Kumar Kundu",
+    "affiliation": "Indian Statistical Institute, Kolkata, India"
+  },
+  {
+    "name": "Prof. Vincenzo Piuri",
+    "affiliation": "University of Milan, Italy"
+  },
+  {
+    "name": "Prof. Bhargab B. Bhattacharya",
+    "affiliation": "Indian Statistical Institute, India"
+  },
+  {
+    "name": "Prof. Wei-Chang Yeh",
+    "affiliation": "National Tsing Hua University (NTHU), Taiwan"
+  },
+  {
+    "name": "Prof. Punam Kumar Saha",
+    "affiliation": "University of Iowa, USA"
+  },
+  {
+    "name": "Pawan Lingras",
+    "affiliation": "Saint Mary’s University, Halifax, Nova Scotia, Canada"
+  },
+  {
+    "name": "Prof. Sukumar Nandy",
+    "affiliation": "Indian Institute of Technology Guwahati, India"
+  },
+  {
+    "name": "Prof. L. M. Patnaik",
+    "affiliation": "Indian Institute of Science, Bangalore, India"
+  },
+  {
+    "name": "Prof. K. V. S. Hari",
+    "affiliation": "IISc Bangalore, India"
+  }
+];
+
 const tpcMembers = [
   {
     "name": "Prof. Ajit P. Annachhatre",
@@ -797,6 +904,59 @@ const CommitteMember = () => {
                     <div key={idx}>{member}</div>
                   ))}
                 </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      {/* AAIA - Advisory Board Members */}
+      <div className="text-center mt-20 mb-10">
+        <h2
+          className="text-3xl sm:text-4xl font-semibold text-white tracking-tight"
+          style={{ fontFamily: "'Playfair Display', serif" }}
+        >
+          AAIA -{" "}
+          <span className="bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-blue-400 to-violet-400">
+            Advisory Board Members
+          </span>
+        </h2>
+        <p className="mt-3 text-base sm:text-lg text-slate-300">International Advisory Committee</p>
+        <div className="mt-5 flex justify-center items-center gap-2">
+          <div className="h-1 w-14 rounded-full bg-cyan-400"></div>
+          <div className="h-1 w-8 rounded-full bg-blue-400"></div>
+          <div className="h-1 w-4 rounded-full bg-violet-400"></div>
+        </div>
+      </div>
+
+      <div className="max-w-6xl mx-auto overflow-x-auto rounded-xl shadow-2xl shadow-indigo-950/50">
+        <table className="w-full border-collapse text-left text-sm">
+          <thead>
+            <tr className="bg-gradient-to-r from-cyan-600 via-blue-600 to-violet-600 text-white">
+              <th className="w-16 border border-white/20 px-4 py-4 text-xs sm:text-sm font-bold tracking-[0.18em] uppercase">
+                S.No.
+              </th>
+              <th className="border border-white/20 px-4 sm:px-6 py-4 text-xs sm:text-sm font-bold tracking-[0.18em] uppercase">
+                Name
+              </th>
+              <th className="border border-white/20 px-4 sm:px-6 py-4 text-xs sm:text-sm font-bold tracking-[0.18em] uppercase">
+                Affiliation
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {advisoryMembers.map((m, i) => (
+              <tr
+                key={i}
+                className={`transition-colors duration-300 hover:bg-white/[0.08] ${
+                  i % 2 === 0 ? "bg-white/[0.04]" : "bg-white/[0.08]"
+                }`}
+              >
+                <td className="border border-white/15 px-4 py-3 text-slate-400">{i + 1}</td>
+                <td className="border border-white/15 px-4 sm:px-6 py-3 font-semibold text-slate-100">
+                  {m.name}
+                </td>
+                <td className="border border-white/15 px-4 sm:px-6 py-3 text-slate-300">{m.affiliation}</td>
               </tr>
             ))}
           </tbody>
