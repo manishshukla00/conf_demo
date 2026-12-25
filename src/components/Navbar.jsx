@@ -318,6 +318,10 @@ const Navbar = () => {
             onClick={closeMobileMenu}
             className="
               flex
+              flex-wrap
+              sm:flex-nowrap
+              max-w-[calc(100%-56px)]
+              sm:max-w-none
               items-center
               shrink-0
               group
@@ -397,6 +401,8 @@ const Navbar = () => {
 
             <div
               className="
+                hidden
+                sm:block
                 ml-2.5
                 sm:ml-3
                 md:ml-3.5
@@ -446,6 +452,32 @@ const Navbar = () => {
                 PRAYAGRAJ
               </div>
             </div>
+
+            {/* =================================================
+                PARTNER LOGO: AAIA
+                ================================================= */}
+
+            <div className="flex items-center ml-2.5 sm:ml-3 lg:ml-4 pl-2.5 sm:pl-3 lg:pl-4 border-l border-slate-300 shrink-0">
+              <img
+                src="/images/aaia_logo.png"
+                alt="AAIA"
+                loading="eager"
+                className="h-8 sm:h-10 xl:h-12 w-auto object-contain"
+              />
+              <img
+                src="/images/springer_logo.png"
+                alt="Springer"
+                loading="eager"
+                className="block lg:hidden xl:block ml-2.5 sm:ml-4 h-5 sm:h-7 xl:h-8 w-auto object-contain"
+              />
+            </div>
+
+            {/* UNIVERSITY NAME BELOW LOGOS (MOBILE ONLY) */}
+            <div className="sm:hidden basis-full mt-1 leading-none whitespace-nowrap text-[10px] font-extrabold uppercase tracking-[-0.02em]">
+              <span className="text-[#123B72]">UNITED</span>
+              <span className="text-[#E52B2B] ml-1">UNIVERSITY</span>
+              <span className="ml-1.5 text-[8px] font-semibold tracking-[0.13em] text-[#123B72]">PRAYAGRAJ</span>
+            </div>
           </Link>
 
           {/* =================================================
@@ -464,7 +496,9 @@ const Navbar = () => {
               lg:flex
               w-full
               items-center
-              justify-center
+              justify-end
+              lg:pr-4
+              xl:pr-6
             "
           >
             <div
